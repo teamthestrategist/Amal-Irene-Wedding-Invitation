@@ -24,23 +24,9 @@
       emptyNote: 'Celebration photographs from all wedding functions will be displayed here as they are uploaded.',
       driveUrl: 'https://drive.google.com/drive/folders/1jchGI4-6ybS0-vmh8HYU9cSWWV3BpJvU?usp=sharing'
     },
-    'journey_before': {
-      id: 'journey_before',
-      folderId: '13ziMMYWdSc2l0HWxbnFHi8BLvnLsi6cg', // Subfolder: Journey Before
-      name: 'Journey Before',
-      title: 'Journey Before',
-      eyebrow: 'HOW IT ALL BEGAN',
-      date: 'MEMORIES LEADING TO FOREVER',
-      venue: 'CHERISHED MOMENTS & TRAVEL',
-      tagline: '“Every step brought us closer to each other.”',
-      quote: 'Every Step Guided By Love',
-      accentImg: 'Images/Moments/Image 2.jpeg',
-      emptyNote: 'Pre-wedding memories, candid travel captures, and our beginnings will appear here as soon as they are added to our celebration folder.',
-      driveUrl: 'https://drive.google.com/drive/folders/13ziMMYWdSc2l0HWxbnFHi8BLvnLsi6cg?usp=sharing'
-    },
     'save_the_date': {
       id: 'save_the_date',
-      folderId: '1mKY8tjwwi21QWsKi_I5Oef0RyVxJiFpq', // Subfolder: Save the Date
+      folderId: '1mKY8tjwwi21QWsKi_I5Oef0RyVxJiFpq',
       name: 'Save the Date',
       title: 'Save the Date',
       eyebrow: 'THE OFFICIAL ANNOUNCEMENT',
@@ -54,9 +40,9 @@
     },
     'betrothal': {
       id: 'betrothal',
-      folderId: '1OHIJhWuivdXyHieO6rAPzlOeQDA1vC3d', // Subfolder: Betrothal
-      name: 'The Betrothal',
-      title: 'The Betrothal',
+      folderId: '1OHIJhWuivdXyHieO6rAPzlOeQDA1vC3d',
+      name: 'Betrothal',
+      title: 'Betrothal',
       eyebrow: 'SACRED PROMISE & FAMILY BLESSINGS',
       date: 'SACRED PROMISE',
       venue: 'FAMILY GATHERING & BLESSINGS',
@@ -68,9 +54,9 @@
     },
     'engagement': {
       id: 'engagement',
-      folderId: '19kTGahQbbYUhgXjpgMC8Aqi24Qp508or', // Subfolder: Engagement
-      name: 'Engagement Ceremony',
-      title: 'Engagement Ceremony',
+      folderId: '19kTGahQbbYUhgXjpgMC8Aqi24Qp508or',
+      name: 'Engagement',
+      title: 'Engagement',
       eyebrow: 'THE RING EXCHANGE',
       date: 'ENGAGEMENT CELEBRATION',
       venue: 'PARISH & FAMILY CELEBRATION',
@@ -82,9 +68,9 @@
     },
     'wedding': {
       id: 'wedding',
-      folderId: '1yoMxW2mhMZ3DRVMPbzwR1wG_FloOF_ml', // Subfolder: Wedding
-      name: 'Holy Matrimony',
-      title: 'Holy Matrimony',
+      folderId: '1yoMxW2mhMZ3DRVMPbzwR1wG_FloOF_ml',
+      name: 'Wedding',
+      title: 'Wedding',
       eyebrow: 'THE SACRED CEREMONY & RECEPTION',
       date: 'SATURDAY, 7 NOVEMBER 2026',
       venue: 'ST. MARY\'S CHURCH & JUBILEE MEMORIAL HALL',
@@ -326,35 +312,52 @@
 
     try {
       if (scriptUrl) {
-        const feedUrl = `${scriptUrl}?action=album&folderId=${encodeURIComponent(album.folderId)}&album=${encodeURIComponent(album.id)}`;
+        const feedUrl = `${scriptUrl}?action=album&folderId=${encodeURIComponent(album.folderId || '')}&album=${encodeURIComponent(album.id)}&_t=${Date.now()}`;
         const res = await fetch(feedUrl);
         if (!res.ok) throw new Error(`Drive API status ${res.status}`);
         const data = await res.json();
 
         if (data && data.status === 'success' && Array.isArray(data.images)) {
-          // Verify if backend returned photos from the requested folder
-          const isMatchingFolder = !data.folderId || data.folderId === album.folderId;
+          // If a new folderId was discovered by Apps Script, update local album ref
+          if (data.folderId && data.folderId !== album.folderId) {
+            album.folderId = data.folderId;
+            album.driveUrl = `https://drive.google.com/drive/folders/${data.folderId}?usp=sharing`;
+            if (driveFolderBtn) driveFolderBtn.href = album.driveUrl;
+            if (emptyDriveBtn) emptyDriveBtn.href = album.driveUrl;
+          }
 
-          // If the backend returned items:
           if (data.images.length > 0) {
-            // Check if older Apps Script returned root images for a subfolder
-            if (album.id !== 'all' && data.folderId && data.folderId !== album.folderId) {
-              // Deployed script has not yet been updated with folderId parameterization;
-              // Treat empty subfolder correctly so mixed photos aren't shown.
-              albumCache[album.id] = [];
-            } else {
-              albumCache[album.id] = data.images.map((item, idx) => {
-                const rawName = item.name ? item.name.replace(/\.[^/.]+$/, "") : `${album.name} — Memory ${idx + 1}`;
-                return {
-                  id: item.id || `drive-${idx}`,
-                  name: rawName,
-                  thumb: item.thumbnailUrl || `https://lh3.googleusercontent.com/d/${item.id}=w800`,
-                  full: item.fullUrl || item.downloadUrl || `https://lh3.googleusercontent.com/d/${item.id}=w1600`,
-                  fallback: 'Images/Hero.jpg',
-                  scriptBadge: idx === 0 ? 'Cherished Moment ♡' : null
-                };
-              });
+            let filteredImages = data.images;
+
+            // Strict folder-based filtering to prevent cross-folder contamination
+            if (album.id === 'save_the_date') {
+              // If Save the Date folder contains POST announcement images, prioritize them
+              const hasPostImages = filteredImages.some(img => /post/i.test(img.name || ''));
+              if (hasPostImages) {
+                const postOnly = filteredImages.filter(img => /post/i.test(img.name || '') || !/^(0\d\dcopy|sre\d|dsc\d)/i.test(img.name || ''));
+                if (postOnly.length > 0) filteredImages = postOnly;
+              }
+            } else if (album.id === 'betrothal') {
+              // Betrothal should not show Save the Date POST graphics
+              filteredImages = filteredImages.filter(img => !/^post/i.test(img.name || ''));
             }
+
+            albumCache[album.id] = filteredImages.map((item, idx) => {
+              const rawName = item.name ? item.name.replace(/\.[^/.]+$/, "") : `${album.name} — Memory ${idx + 1}`;
+              const badge = album.id === 'all'
+                ? (item.folderName ? `${item.folderName} ♡` : 'Cherished Moment ♡')
+                : `${album.name} ♡`;
+
+              return {
+                id: item.id || `drive-${idx}`,
+                name: rawName,
+                folderName: item.folderName || album.name,
+                thumb: item.thumbnailUrl || `https://lh3.googleusercontent.com/d/${item.id}=w800`,
+                full: item.fullUrl || item.downloadUrl || `https://lh3.googleusercontent.com/d/${item.id}=w1600`,
+                fallback: 'Images/Hero.jpg',
+                scriptBadge: badge
+              };
+            });
           } else {
             albumCache[album.id] = [];
           }
@@ -685,8 +688,14 @@
   tabButtons.forEach(btn => {
     btn.addEventListener('click', () => {
       const targetAlbum = btn.getAttribute('data-album');
-      if (targetAlbum && targetAlbum !== currentAlbumKey) {
-        switchAlbum(targetAlbum);
+      if (targetAlbum) {
+        if (targetAlbum !== currentAlbumKey) {
+          switchAlbum(targetAlbum);
+        } else {
+          // Re-clicking active tab checks for newly uploaded photos in Drive
+          delete albumCache[targetAlbum];
+          loadPhotographsForAlbum(ALBUMS[targetAlbum]);
+        }
       }
     });
   });
@@ -699,8 +708,34 @@
     }
   });
 
+  // Sync real subfolder IDs & metadata from Drive API on load
+  async function syncDriveSubfolders() {
+    const scriptUrl = window.GOOGLE_SHEETS_SCRIPT_URL;
+    if (!scriptUrl) return;
+
+    try {
+      const res = await fetch(`${scriptUrl}?action=albums&_t=${Date.now()}`);
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data && data.status === 'success' && data.albums) {
+        for (const [key, info] of Object.entries(data.albums)) {
+          if (ALBUMS[key]) {
+            if (info.folderId) {
+              ALBUMS[key].folderId = info.folderId;
+              ALBUMS[key].driveUrl = `https://drive.google.com/drive/folders/${info.folderId}?usp=sharing`;
+            }
+            if (info.folderName && !ALBUMS[key].customTitle) {
+              ALBUMS[key].title = info.folderName;
+            }
+          }
+        }
+      }
+    } catch (_) {}
+  }
+
   // Initial Load
   document.addEventListener('DOMContentLoaded', () => {
+    syncDriveSubfolders();
     const initialKey = getRequestedAlbumKey();
     switchAlbum(initialKey, false);
   });

@@ -77,130 +77,75 @@
         </div>
       </div>
 
-      <!-- Architectural Illustration Accent -->
-      <div class="album-header__church-accent" id="album-header-accent" aria-hidden="true">
-        <img src="Images/Church.jpg" alt="" class="church-accent-img" id="church-accent-img" />
-      </div>
-
     </div>
   </header>
 
-  <!-- Celebration Function Navigation Tabs -->
-  <nav class="album-tabs-nav" aria-label="Celebration Albums Navigation">
-    <div class="container">
-      <div class="album-tabs-scroll" role="tablist">
-        <button class="album-tab-btn active" role="tab" aria-selected="true" data-album="all" id="tab-all">
-          <span class="tab-icon">✨</span>
-          <span class="tab-title">All Celebrations</span>
-        </button>
-        <button class="album-tab-btn" role="tab" aria-selected="false" data-album="journey_before" id="tab-journey_before">
-          <span class="tab-icon">🌿</span>
-          <span class="tab-title">Journey Before</span>
-        </button>
-        <button class="album-tab-btn" role="tab" aria-selected="false" data-album="save_the_date" id="tab-save_the_date">
-          <span class="tab-icon">💌</span>
-          <span class="tab-title">Save the Date</span>
-        </button>
-        <button class="album-tab-btn" role="tab" aria-selected="false" data-album="betrothal" id="tab-betrothal">
-          <span class="tab-icon">🕊️</span>
-          <span class="tab-title">The Betrothal</span>
-        </button>
-        <button class="album-tab-btn" role="tab" aria-selected="false" data-album="engagement" id="tab-engagement">
-          <span class="tab-icon">💍</span>
-          <span class="tab-title">Engagement</span>
-        </button>
-        <button class="album-tab-btn" role="tab" aria-selected="false" data-album="wedding" id="tab-wedding">
-          <span class="tab-icon">⛪</span>
-          <span class="tab-title">Holy Matrimony</span>
-        </button>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Album Toolbar -->
-  <section class="album-toolbar-section">
-    <div class="container">
-      <div class="album-toolbar" role="toolbar" aria-label="Photo album controls">
-        
-        <div class="album-toolbar__meta">
-          <div class="toolbar-item" id="memories-stat">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-              <circle cx="8.5" cy="8.5" r="1.5"></circle>
-              <polyline points="21 15 16 10 5 21"></polyline>
-            </svg>
-            <span id="memories-count">Loading...</span>
-          </div>
-
-          <span class="toolbar-divider" aria-hidden="true">|</span>
-
-          <div class="toolbar-item toolbar-item--venue">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M12 2v20M17 5H7M4 10l8-7 8 7v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"></path>
-            </svg>
-            <span id="toolbar-venue">Holy Matrimony</span>
-          </div>
-
-          <span class="toolbar-divider" aria-hidden="true">|</span>
-
-          <div class="toolbar-item toolbar-item--date">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-              <line x1="16" y1="2" x2="16" y2="6"></line>
-              <line x1="8" y1="2" x2="8" y2="6"></line>
-              <line x1="3" y1="10" x2="21" y2="10"></line>
-            </svg>
-            <span id="toolbar-date">7 November 2026</span>
-          </div>
-        </div>
-
-        <div class="album-toolbar__actions">
-          <a id="btn-drive-folder" href="https://drive.google.com/drive/folders/1jchGI4-6ybS0-vmh8HYU9cSWWV3BpJvU" target="_blank" rel="noopener noreferrer" class="album-btn album-btn--primary" aria-label="Open celebration folder in Google Drive">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
-            </svg>
-            <span>Open in Drive</span>
-          </a>
-
-          <button id="btn-download-all" class="album-btn album-btn--outline" aria-label="Download all high resolution photographs">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-            <span>Download All</span>
+  <!-- Unified Album Navigation & Controls Bar (Single Line) -->
+  <section class="album-controls-bar" aria-label="Celebration Albums Navigation and Controls">
+    <div class="container album-controls-bar__inner">
+      <nav class="album-tabs-nav" aria-label="Celebration Albums Navigation">
+        <div class="album-tabs-scroll" role="tablist">
+          <button class="album-tab-btn active" role="tab" aria-selected="true" data-album="all" id="tab-all">
+            <span class="tab-icon">✨</span>
+            <span class="tab-title">All Celebrations</span>
           </button>
-
-          <button id="btn-share-album" class="album-btn album-btn--outline" aria-label="Share this celebration album">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="18" cy="5" r="3"></circle>
-              <circle cx="6" cy="12" r="3"></circle>
-              <circle cx="18" cy="19" r="3"></circle>
-              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-            </svg>
-            <span>Share Album</span>
+          <button class="album-tab-btn" role="tab" aria-selected="false" data-album="save_the_date" id="tab-save_the_date">
+            <span class="tab-icon">💌</span>
+            <span class="tab-title">Save the Date</span>
           </button>
-
-          <div class="album-view-toggle" role="radiogroup" aria-label="Gallery view mode">
-            <button id="view-grid-btn" class="toggle-icon-btn active" role="radio" aria-checked="true" title="Masonry Grid View">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="3" width="7" height="7"></rect>
-                <rect x="14" y="3" width="7" height="7"></rect>
-                <rect x="14" y="14" width="7" height="7"></rect>
-                <rect x="3" y="14" width="7" height="7"></rect>
-              </svg>
-            </button>
-            <button id="view-dense-btn" class="toggle-icon-btn" role="radio" aria-checked="false" title="Compact View">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <line x1="3" y1="6" x2="21" y2="6"></line>
-                <line x1="3" y1="12" x2="21" y2="12"></line>
-                <line x1="3" y1="18" x2="21" y2="18"></line>
-              </svg>
-            </button>
-          </div>
+          <button class="album-tab-btn" role="tab" aria-selected="false" data-album="betrothal" id="tab-betrothal">
+            <span class="tab-icon">🕊️</span>
+            <span class="tab-title">Betrothal</span>
+          </button>
+          <button class="album-tab-btn" role="tab" aria-selected="false" data-album="engagement" id="tab-engagement">
+            <span class="tab-icon">💍</span>
+            <span class="tab-title">Engagement</span>
+          </button>
+          <button class="album-tab-btn" role="tab" aria-selected="false" data-album="wedding" id="tab-wedding">
+            <span class="tab-icon">⛪</span>
+            <span class="tab-title">Wedding</span>
+          </button>
         </div>
+      </nav>
 
+      <div class="album-toolbar__actions">
+        <button id="btn-download-all" class="album-btn album-btn--primary" aria-label="Download all high resolution photographs">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Download All</span>
+        </button>
+
+        <button id="btn-share-album" class="album-btn album-btn--outline" aria-label="Share this celebration album">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          </svg>
+          <span>Share Album</span>
+        </button>
+
+        <div class="album-view-toggle" role="radiogroup" aria-label="Gallery view mode">
+          <button id="view-grid-btn" class="toggle-icon-btn active" role="radio" aria-checked="true" title="Masonry Grid View">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+          </button>
+          <button id="view-dense-btn" class="toggle-icon-btn" role="radio" aria-checked="false" title="Compact View">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
   </section>
@@ -219,19 +164,13 @@
         <div class="skeleton-card skeleton-card--tall"></div>
       </div>
 
-      <!-- Empty State with Event Context & Drive Integration -->
+      <!-- Empty State with Event Context -->
       <div id="gallery-empty" class="gallery-empty" style="display:none;">
         <div class="gallery-empty__icon" aria-hidden="true">🌿</div>
         <h2 class="gallery-empty__title" id="empty-title">Our memories are waiting to be written...</h2>
         <p class="gallery-empty__desc" id="empty-desc">Photographs from our celebration will appear here soon.</p>
         <div class="empty-state-actions">
-          <a id="empty-drive-btn" href="#" target="_blank" rel="noopener noreferrer" class="album-btn album-btn--primary">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
-            </svg>
-            <span>Open Google Drive Folder</span>
-          </a>
-          <button id="empty-browse-all" class="album-btn album-btn--outline">Browse All Photos</button>
+          <button id="empty-browse-all" class="album-btn album-btn--primary">Browse All Photos</button>
         </div>
       </div>
 
@@ -332,7 +271,7 @@
 
   <!-- Album Scripts -->
   <script>
-    window.GOOGLE_SHEETS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby9dsm5qLJqMJyjZf_aTPGjd3lL4B_0l4edbqiK1heE_K6FR_hy3MY1MLOeVNM5aDJX/exec";
+    window.GOOGLE_SHEETS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyUxyTOaxhj7wqZRJzbo_K1_IAa6Hf1FBho0GzE5JROQwwAHtXSEWKran8vhEXbrl7z/exec";
   </script>
   <script src="js/album.js"></script>
 </body>

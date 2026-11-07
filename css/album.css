@@ -87,9 +87,24 @@ body {
 
 /* ── Top Navigation Bar ─────────────────────────────────── */
 .album-topbar {
-  padding-block: 1.25rem;
+  padding-block: 0.75rem 0.25rem;
   position: relative;
-  z-index: 10;
+  z-index: 15;
+}
+
+@media (min-width: 821px) {
+  .album-topbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding-top: 1.2rem;
+    padding-bottom: 0;
+    pointer-events: none;
+  }
+  .album-topbar a {
+    pointer-events: auto;
+  }
 }
 
 .album-topbar__inner {
@@ -140,7 +155,8 @@ body {
 /* ── Header ─────────────────────────────────────────────── */
 .album-header {
   position: relative;
-  padding-block: clamp(1rem, 3vw, 2.5rem);
+  padding-top: clamp(0.75rem, 1.8vw, 1.25rem);
+  padding-bottom: 0.5rem;
   z-index: 5;
 }
 
@@ -154,10 +170,10 @@ body {
 .album-header__quote-left {
   position: absolute;
   left: 0;
-  top: 10%;
-  transform: rotate(-6deg);
+  top: 55%;
+  transform: translateY(-50%) rotate(-6deg);
   font-family: var(--font-script);
-  font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
   color: var(--gold-muted);
   display: flex;
   flex-direction: column;
@@ -201,7 +217,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.25rem;
 }
 
 .eyebrow-line {
@@ -220,11 +236,11 @@ body {
 
 .album-title {
   font-family: var(--font-serif);
-  font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
   font-weight: 400;
   color: var(--green-deep);
-  line-height: 1.1;
-  margin-bottom: 0.65rem;
+  line-height: 1.08;
+  margin-bottom: 0.35rem;
 }
 
 .album-meta {
@@ -233,7 +249,7 @@ body {
   color: var(--text-muted);
   font-weight: 500;
   text-transform: uppercase;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.35rem;
 }
 
 .meta-sep {
@@ -246,7 +262,7 @@ body {
   font-size: clamp(1rem, 1.8vw, 1.25rem);
   font-style: italic;
   color: var(--gold-muted);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.5rem;
 }
 
 .album-divider {
@@ -254,20 +270,36 @@ body {
   justify-content: center;
 }
 
-/* ── Celebration Function Navigation Tabs ─────────────────── */
+/* ── Unified Album Navigation & Controls Bar (Single Line) ── */
+.album-controls-bar {
+  position: relative;
+  z-index: 12;
+  margin-block: 0.75rem 2rem;
+}
+
+.album-controls-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
 .album-tabs-nav {
   position: relative;
   z-index: 12;
-  margin-block: 0.5rem 1.25rem;
+  margin: 0;
+  flex: 1;
+  min-width: 0;
 }
 
 .album-tabs-scroll {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 0.65rem;
   overflow-x: auto;
-  padding: 0.5rem 0.25rem;
+  padding: 0.35rem 0.25rem;
   scrollbar-width: none;
   -ms-overflow-style: none;
   -webkit-overflow-scrolling: touch;
@@ -320,68 +352,32 @@ body {
   filter: drop-shadow(0 0 4px rgba(202, 163, 89, 0.6));
 }
 
+.album-toolbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+@media (max-width: 992px) {
+  .album-controls-bar__inner {
+    justify-content: center;
+    gap: 1rem;
+  }
+  .album-tabs-scroll {
+    justify-content: center;
+  }
+}
+
 @media (max-width: 768px) {
   .album-tabs-scroll {
     justify-content: flex-start;
-    padding-inline: 0.5rem;
+    padding-inline: 0.25rem;
   }
   .album-tab-btn {
     padding: 0.55rem 1rem;
     font-size: 0.82rem;
   }
-}
-
-/* ── Toolbar ────────────────────────────────────────────── */
-.album-toolbar-section {
-  position: relative;
-  z-index: 10;
-  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
-}
-
-.album-toolbar {
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--border-gold);
-  border-radius: 9999px;
-  padding: 0.6rem 1.4rem;
-  box-shadow: 0 10px 30px -8px rgba(23, 63, 43, 0.08);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-.album-toolbar__meta {
-  display: flex;
-  align-items: center;
-  gap: clamp(0.5rem, 1.5vw, 1rem);
-  font-size: 0.84rem;
-  font-weight: 500;
-  color: var(--text-dark);
-}
-
-.toolbar-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  color: var(--green-deep);
-}
-
-.toolbar-item svg {
-  color: var(--gold-muted);
-}
-
-.toolbar-divider {
-  color: var(--border-gold);
-  font-weight: 300;
-}
-
-.album-toolbar__actions {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
 }
 
 .album-btn {

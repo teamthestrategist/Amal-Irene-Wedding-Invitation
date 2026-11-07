@@ -2062,7 +2062,42 @@ function initPhotoAlbumsCarousel() {
   const nextBtn   = $('#album-nav-next');
   if (!section || !viewport || !track) return;
 
-  // 1. Scroll Entrance Intersection Observer (Timeline 0.0s to 1.5s)
+  // Curated fallback photo collections for each of the 4 Google Drive folders
+  const folderPhotos = {
+    'save_the_date': [
+      'Images/Moments/Image 3.jpeg',
+      'Images/Moments/Image 1.jpeg',
+      'Images/Moments/Image 4.jpeg',
+      'Images/Moments/Image 2.jpeg'
+    ],
+    'betrothal': [
+      'Images/Hero.jpg',
+      'Images/Moments/Image 2.jpeg',
+      'Images/Moments/Image 5.jpeg',
+      'Images/Moments/Image 1.jpeg'
+    ],
+    'engagement': [
+      'Images/Moments/Image 5.jpeg',
+      'Images/Moments/Image 3.jpeg',
+      'Images/Moments/Image 2.jpeg',
+      'Images/Hero.jpg'
+    ],
+    'wedding': [
+      'Images/Church.jpg',
+      'Images/Hero.jpg',
+      'Images/Moments/Image 1.jpeg',
+      'Images/Moments/Image 5.jpeg'
+    ]
+  };
+
+  const photoPointers = {
+    'save_the_date': 0,
+    'betrothal': 0,
+    'engagement': 0,
+    'wedding': 0
+  };
+
+  // 1. Scroll Entrance Intersection Observer
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -2077,9 +2112,20 @@ function initPhotoAlbumsCarousel() {
     section.classList.add('in-view');
   }
 
-  // 2. Carousel Sliding State & 5-Second Auto-Scroll
+  // 2. Clone the 4 original cards to create a continuous infinite conveyor loop
+  const originalCards = Array.from(track.querySelectorAll('.album-card'));
+  const originalCount = originalCards.length; // 4
+  if (originalCount === 0) return;
+
+  // Clone original 4 cards and append
+  originalCards.forEach(card => {
+    const clone = card.cloneNode(true);
+    clone.classList.add('album-card--clone');
+    track.appendChild(clone);
+  });
+
   let currentIndex = 0;
-  let totalCards = track.querySelectorAll('.album-card').length;
+  let isTransitioning = false;
   let autoScrollTimer = null;
 
   function getCardsPerView() {
@@ -2089,54 +2135,94 @@ function initPhotoAlbumsCarousel() {
     return 1;
   }
 
-  function updateCarousel() {
-    const cards = track.querySelectorAll('.album-card');
-    totalCards = cards.length;
-    if (totalCards === 0) return;
-
-    const perView = getCardsPerView();
-    const maxIndex = Math.max(0, totalCards - perView);
-    currentIndex = Math.max(0, Math.min(currentIndex, maxIndex));
-
-    const card = cards[0];
-    if (!card) return;
-    const cardWidth = card.getBoundingClientRect().width;
+  function getCardWidthAndGap() {
+    const allCards = track.querySelectorAll('.album-card');
+    const firstCard = allCards[0];
+    if (!firstCard) return { width: 340, gap: 24 };
+    const width = firstCard.getBoundingClientRect().width;
     const gap = parseFloat(window.getComputedStyle(track).gap) || 24;
-    const offset = currentIndex * (cardWidth + gap);
+    return { width, gap };
+  }
+
+  // Function to advance image for a card's folder with smooth cross-fade
+  function cycleCardPhoto(folderKey) {
+    const photos = folderPhotos[folderKey];
+    if (!photos || photos.length <= 1) return;
+
+    photoPointers[folderKey] = (photoPointers[folderKey] + 1) % photos.length;
+    const nextSrc = photos[photoPointers[folderKey]];
+
+    // Update all card instances (both original and clone) for this folder
+    const matchingCards = track.querySelectorAll(`[data-album-key="${folderKey}"]`);
+    matchingCards.forEach(cardEl => {
+      const imgEl = cardEl.querySelector('.album-card__photo');
+      if (imgEl && imgEl.src !== nextSrc) {
+        imgEl.style.opacity = '0.35';
+        setTimeout(() => {
+          imgEl.src = nextSrc;
+          imgEl.onload = () => { imgEl.style.opacity = '1'; };
+        }, 180);
+      }
+    });
+  }
+
+  function moveTo(index, withTransition = true) {
+    const { width, gap } = getCardWidthAndGap();
+    const offset = index * (width + gap);
+
+    if (withTransition) {
+      isTransitioning = true;
+      track.style.transition = 'transform 0.65s cubic-bezier(0.25, 1, 0.5, 1)';
+    } else {
+      track.style.transition = 'none';
+    }
 
     track.style.transform = `translateX(-${offset}px)`;
-
-    if (prevBtn) prevBtn.style.opacity = '1';
-    if (nextBtn) nextBtn.style.opacity = '1';
   }
 
   function nextSlide() {
-    const perView = getCardsPerView();
-    const maxIndex = Math.max(0, totalCards - perView);
-    if (maxIndex <= 0) return;
-    if (currentIndex >= maxIndex) {
-      currentIndex = 0; // Seamless wrap back to start
-    } else {
-      currentIndex++;
-    }
-    updateCarousel();
+    if (isTransitioning) return;
+    currentIndex++;
+
+    // "each time Scrolling the Card, show the next image from that Folder, Do not keep same image every time"
+    const keys = ['save_the_date', 'betrothal', 'engagement', 'wedding'];
+    const activeKey = keys[currentIndex % originalCount];
+    cycleCardPhoto(activeKey);
+
+    moveTo(currentIndex, true);
   }
 
   function prevSlide() {
-    const perView = getCardsPerView();
-    const maxIndex = Math.max(0, totalCards - perView);
-    if (maxIndex <= 0) return;
+    if (isTransitioning) return;
+
     if (currentIndex <= 0) {
-      currentIndex = maxIndex; // Wrap to end
-    } else {
-      currentIndex--;
+      // Jump to cloned equivalent without transition first
+      currentIndex = originalCount;
+      moveTo(currentIndex, false);
+      void track.offsetWidth; // Force repaint
     }
-    updateCarousel();
+
+    currentIndex--;
+    const keys = ['save_the_date', 'betrothal', 'engagement', 'wedding'];
+    const activeKey = keys[(currentIndex + originalCount) % originalCount];
+    cycleCardPhoto(activeKey);
+
+    moveTo(currentIndex, true);
   }
+
+  // Handle transition end for seamless infinite loop
+  track.addEventListener('transitionend', () => {
+    isTransitioning = false;
+    // When we've scrolled past the first set of 4 cards, silently reset to index 0
+    if (currentIndex >= originalCount) {
+      currentIndex = 0;
+      moveTo(0, false);
+    }
+  });
 
   function startAutoScroll() {
     stopAutoScroll();
-    autoScrollTimer = setInterval(nextSlide, 5000);
+    autoScrollTimer = setInterval(nextSlide, 4200); // smooth automatic left animation
   }
 
   function stopAutoScroll() {
@@ -2146,10 +2232,9 @@ function initPhotoAlbumsCarousel() {
     }
   }
 
-  // Start auto-scrolling
+  // Auto-scroll loop
   startAutoScroll();
 
-  // Pause on hover, resume on leave
   if (viewport) {
     viewport.addEventListener('mouseenter', stopAutoScroll);
     viewport.addEventListener('mouseleave', startAutoScroll);
@@ -2158,20 +2243,22 @@ function initPhotoAlbumsCarousel() {
   if (prevBtn) {
     prevBtn.addEventListener('click', () => {
       prevSlide();
-      startAutoScroll(); // reset timer
+      startAutoScroll();
     });
   }
 
   if (nextBtn) {
     nextBtn.addEventListener('click', () => {
       nextSlide();
-      startAutoScroll(); // reset timer
+      startAutoScroll();
     });
   }
 
-  window.addEventListener('resize', updateCarousel);
+  window.addEventListener('resize', () => {
+    moveTo(currentIndex, false);
+  });
 
-  // 3. Touch Swipe Handling for Mobile
+  // Mobile Touch Swiping
   let startX = 0;
   let currentX = 0;
   let isSwiping = false;
@@ -2203,39 +2290,62 @@ function initPhotoAlbumsCarousel() {
     startAutoScroll();
   });
 
-  // 4. Query Google Drive Albums metadata to enrich celebration cards if available
+  // 4. Query Google Drive Albums metadata to enrich celebration cards with real photos
   const scriptUrl = window.GOOGLE_SHEETS_SCRIPT_URL || '';
   if (scriptUrl) {
-    fetch(`${scriptUrl}?action=albums`)
+    fetch(`${scriptUrl}?action=albums&_t=${Date.now()}`)
       .then(res => res.json())
       .then(data => {
         if (data && data.status === 'success' && data.albums) {
-          const albumMap = {
-            'journey_before': track.querySelector('a[href*="journey_before"]'),
-            'save_the_date':  track.querySelector('a[href*="save_the_date"]'),
-            'betrothal':      track.querySelector('a[href*="betrothal"]'),
-            'engagement':     track.querySelector('a[href*="engagement"]'),
-            'wedding':        track.querySelector('a[href*="wedding"]'),
-            'all':            track.querySelector('a[href*="album=all"]')
-          };
-          for (const [key, cardEl] of Object.entries(albumMap)) {
-            if (cardEl && data.albums[key] && typeof data.albums[key].totalImages === 'number') {
-              const count = data.albums[key].totalImages;
-              if (count > 0) {
-                const metaEl = cardEl.querySelector('.album-card__meta');
-                if (metaEl) {
-                  metaEl.textContent = `${count} ${count === 1 ? 'Photo' : 'Photos'} • ${metaEl.textContent}`;
-                }
+          const keys = ['save_the_date', 'betrothal', 'engagement', 'wedding'];
+          keys.forEach(key => {
+            const albumInfo = data.albums[key];
+            if (albumInfo) {
+              // Update with live images from Google Drive folder
+              if (Array.isArray(albumInfo.images) && albumInfo.images.length > 0) {
+                folderPhotos[key] = albumInfo.images;
               }
+
+              // Update all card instances (original + clone)
+              const cardEls = track.querySelectorAll(`[data-album-key="${key}"]`);
+              cardEls.forEach(cardEl => {
+                // Photo count
+                if (typeof albumInfo.totalImages === 'number' && albumInfo.totalImages > 0) {
+                  const count = albumInfo.totalImages;
+                  const metaEl = cardEl.querySelector('.album-card__meta');
+                  if (metaEl) {
+                    const baseMeta = metaEl.getAttribute('data-base-meta') || metaEl.textContent.replace(/^[0-9]+\s+Photos?\s*•\s*/i, '');
+                    metaEl.setAttribute('data-base-meta', baseMeta);
+                    metaEl.textContent = `${count} ${count === 1 ? 'Photo' : 'Photos'} • ${baseMeta}`;
+                  }
+                }
+
+                // Initial cover image
+                if (albumInfo.coverUrl) {
+                  const imgEl = cardEl.querySelector('.album-card__photo');
+                  if (imgEl && !imgEl.getAttribute('data-loaded')) {
+                    imgEl.src = albumInfo.coverUrl;
+                    imgEl.setAttribute('data-loaded', 'true');
+                  }
+                }
+
+                // Subfolder Drive folder link
+                if (albumInfo.folderId) {
+                  const currentHref = cardEl.getAttribute('href');
+                  if (currentHref && !currentHref.includes('folderId=')) {
+                    cardEl.setAttribute('href', `${currentHref}&folderId=${encodeURIComponent(albumInfo.folderId)}`);
+                  }
+                }
+              });
             }
-          }
+          });
         }
       })
       .catch(() => {});
   }
 
-  // Initial calculation
-  setTimeout(updateCarousel, 100);
+  // Initial position
+  setTimeout(() => moveTo(0, false), 100);
 }
 
 /* ── 13. ROYAL FLORAL BURST & FLOATING ROSE PETALS ENGINE ─────── */
