@@ -3018,6 +3018,7 @@ button {
     justify-content: stretch;
   }
   .event__card-layout .event__photo-blended {
+    flex: 1 1 auto;
     height: 100%;
     width: 100%;
     max-width: none;
