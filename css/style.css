@@ -1,5 +1,5 @@
 /* ============================================================
-   LINTO & FEMI — WEDDING INVITATION
+   AMAL & IRENE — WEDDING INVITATION
    Premium Responsive CSS
    Deep Green · Cream · Champagne Gold
    ============================================================ */
@@ -425,7 +425,7 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: left center;
+  object-position: left 12%;
 }
 
 .hero__photo-overlay {
@@ -1214,7 +1214,7 @@ button {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 18%;
+    object-position: center 10%;
   }
 
   .hero__photo-overlay {
@@ -1771,11 +1771,11 @@ button {
   color: #173f2b;
   line-height: 1.15;
   margin: 0 0 clamp(0.75rem, 1.5vw, 1.1rem) 0;
-  display: inline-flex;
+  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.25rem 0.5rem;
+  gap: 0.15rem;
 }
 
 .joyful__groom,
@@ -6380,7 +6380,7 @@ button {
   padding-bottom: 2rem;
 }
 
-/* Couple Stargazing Portrait Card (Linto & Femi Watching the Stars) */
+/* Couple Stargazing Portrait Card (Amal & Irene Watching the Stars) */
 .sky-couple-stargaze-card {
   display: flex;
   align-items: center;

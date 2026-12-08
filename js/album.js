@@ -12,35 +12,35 @@
   const ALBUMS = {
     'all': {
       id: 'all',
-      folderId: '1jchGI4-6ybS0-vmh8HYU9cSWWV3BpJvU', // Parent Images folder
+      folderId: '1VM2N14QxUgVnGkKR9VTq2haNxPM1fHy0', // Amal & Irene - Images Parent folder
       name: 'All Celebrations',
       title: 'Celebration Photo Album',
       eyebrow: 'OUR CELEBRATION ALBUM',
-      date: 'NOVEMBER 2026',
-      venue: 'CHITTISSERY, THRISSUR',
+      date: 'DECEMBER 2026',
+      venue: 'MUTTOM, CHERTHALA',
       tagline: '“Two hearts, one journey, a lifetime of love.”',
       quote: 'Two Hearts One Journey',
       accentImg: 'Images/Church.jpg',
       emptyNote: 'Celebration photographs from all wedding functions will be displayed here as they are uploaded.',
-      driveUrl: 'https://drive.google.com/drive/folders/1jchGI4-6ybS0-vmh8HYU9cSWWV3BpJvU?usp=sharing'
+      driveUrl: 'https://drive.google.com/drive/folders/1VM2N14QxUgVnGkKR9VTq2haNxPM1fHy0?usp=sharing'
     },
     'save_the_date': {
       id: 'save_the_date',
-      folderId: '1mKY8tjwwi21QWsKi_I5Oef0RyVxJiFpq',
+      folderId: '',
       name: 'Save the Date',
       title: 'Save the Date',
       eyebrow: 'THE OFFICIAL ANNOUNCEMENT',
-      date: 'SATURDAY, 7 NOVEMBER 2026',
+      date: 'THURSDAY, 31 DECEMBER 2026',
       venue: 'SPECIAL ANNOUNCEMENT',
       tagline: '“Two souls, one date marked by grace and love.”',
       quote: 'Counting Down The Days',
-      accentImg: 'Images/Moments/Image 3.jpeg',
+      accentImg: 'Images/Moments/3.jpeg',
       emptyNote: 'Save the Date portraits, announcement teasers, and countdown captures will be uploaded here.',
-      driveUrl: 'https://drive.google.com/drive/folders/1mKY8tjwwi21QWsKi_I5Oef0RyVxJiFpq?usp=sharing'
+      driveUrl: 'https://drive.google.com/drive/folders/1VM2N14QxUgVnGkKR9VTq2haNxPM1fHy0?usp=sharing'
     },
     'betrothal': {
       id: 'betrothal',
-      folderId: '1OHIJhWuivdXyHieO6rAPzlOeQDA1vC3d',
+      folderId: '',
       name: 'Betrothal',
       title: 'Betrothal',
       eyebrow: 'SACRED PROMISE & FAMILY BLESSINGS',
@@ -48,13 +48,13 @@
       venue: 'FAMILY GATHERING & BLESSINGS',
       tagline: '“Promises made before God and family.”',
       quote: 'Bound In Holy Promise',
-      accentImg: 'Images/Hero.jpg',
+      accentImg: 'Images/Hero.jpeg',
       emptyNote: 'Photographs from our traditional Betrothal and family blessings will be uploaded here soon.',
-      driveUrl: 'https://drive.google.com/drive/folders/1OHIJhWuivdXyHieO6rAPzlOeQDA1vC3d?usp=sharing'
+      driveUrl: 'https://drive.google.com/drive/folders/1VM2N14QxUgVnGkKR9VTq2haNxPM1fHy0?usp=sharing'
     },
     'engagement': {
       id: 'engagement',
-      folderId: '19kTGahQbbYUhgXjpgMC8Aqi24Qp508or',
+      folderId: '',
       name: 'Engagement',
       title: 'Engagement',
       eyebrow: 'THE RING EXCHANGE',
@@ -62,23 +62,23 @@
       venue: 'PARISH & FAMILY CELEBRATION',
       tagline: '“With this ring, a promise of a lifetime begins.”',
       quote: 'United In Faith & Love',
-      accentImg: 'Images/Moments/Image 5.jpeg',
+      accentImg: 'Images/Moments/5.jpeg',
       emptyNote: 'Memories from our Engagement ceremony and ring exchange will appear here once uploaded.',
-      driveUrl: 'https://drive.google.com/drive/folders/19kTGahQbbYUhgXjpgMC8Aqi24Qp508or?usp=sharing'
+      driveUrl: 'https://drive.google.com/drive/folders/1VM2N14QxUgVnGkKR9VTq2haNxPM1fHy0?usp=sharing'
     },
     'wedding': {
       id: 'wedding',
-      folderId: '1yoMxW2mhMZ3DRVMPbzwR1wG_FloOF_ml',
+      folderId: '',
       name: 'Wedding',
       title: 'Wedding',
       eyebrow: 'THE SACRED CEREMONY & RECEPTION',
-      date: 'SATURDAY, 7 NOVEMBER 2026',
-      venue: 'ST. MARY\'S CHURCH & JUBILEE MEMORIAL HALL',
+      date: 'THURSDAY, 31 DECEMBER 2026',
+      venue: 'ST. MARY\'S FORANE CHURCH & AKHILANJALI CONVENTION CENTRE',
       tagline: '“Sacred moments, cherished forever.”',
       quote: 'Before God We Say I Do',
       accentImg: 'Images/Church.jpg',
       emptyNote: 'Wedding day ceremony, blessing of the rings, and reception celebration photographs will be uploaded here.',
-      driveUrl: 'https://drive.google.com/drive/folders/1yoMxW2mhMZ3DRVMPbzwR1wG_FloOF_ml?usp=sharing'
+      driveUrl: 'https://drive.google.com/drive/folders/1VM2N14QxUgVnGkKR9VTq2haNxPM1fHy0?usp=sharing'
     }
   };
 
@@ -86,70 +86,70 @@
   const ROOT_FALLBACK_IMAGES = [
     {
       id: '1Axi4HfMKQ3P_pN807TGyQMqtwxuhNGem',
-      name: 'Linto & Femi — Together in Love',
+      name: 'Amal & Irene — Together in Love',
       thumb: 'https://lh3.googleusercontent.com/d/1Axi4HfMKQ3P_pN807TGyQMqtwxuhNGem=w800',
       full: 'https://lh3.googleusercontent.com/d/1Axi4HfMKQ3P_pN807TGyQMqtwxuhNGem=w1600',
       download: 'https://drive.google.com/uc?export=download&id=1Axi4HfMKQ3P_pN807TGyQMqtwxuhNGem',
-      fallback: 'Images/Hero.jpg',
+      fallback: 'Images/Hero.jpeg',
       scriptBadge: 'Bound Together ♡'
     },
     {
       id: '1OM2DAd-ZMhC9m3PPkasQJavYdSHoykJ1',
-      name: 'Femi — The Radiant Bride',
+      name: 'Irene — The Radiant Bride',
       thumb: 'https://lh3.googleusercontent.com/d/1OM2DAd-ZMhC9m3PPkasQJavYdSHoykJ1=w800',
       full: 'https://lh3.googleusercontent.com/d/1OM2DAd-ZMhC9m3PPkasQJavYdSHoykJ1=w1600',
       download: 'https://drive.google.com/uc?export=download&id=1OM2DAd-ZMhC9m3PPkasQJavYdSHoykJ1',
-      fallback: 'Images/Bride.jpg',
+      fallback: 'Images/Bride.jpeg',
       scriptBadge: 'The Bride ♡'
     },
     {
       id: '1a_FjmQM-5R_i3R_-0iLb9_PO452Sk2IE',
-      name: 'Linto — The Joyful Groom',
+      name: 'Amal — The Joyful Groom',
       thumb: 'https://lh3.googleusercontent.com/d/1a_FjmQM-5R_i3R_-0iLb9_PO452Sk2IE=w800',
       full: 'https://lh3.googleusercontent.com/d/1a_FjmQM-5R_i3R_-0iLb9_PO452Sk2IE=w1600',
       download: 'https://drive.google.com/uc?export=download&id=1a_FjmQM-5R_i3R_-0iLb9_PO452Sk2IE',
-      fallback: 'Images/Groom.jpg',
+      fallback: 'Images/Groom.jpeg',
       scriptBadge: 'The Groom ♡'
     },
     {
       id: '1I-ZftraYW6cIUy4hc6Pym1Q1zRrLeXlW',
-      name: 'Linto — The Blessed Groom',
+      name: 'Amal — The Blessed Groom',
       thumb: 'https://lh3.googleusercontent.com/d/1I-ZftraYW6cIUy4hc6Pym1Q1zRrLeXlW=w800',
       full: 'https://lh3.googleusercontent.com/d/1I-ZftraYW6cIUy4hc6Pym1Q1zRrLeXlW=w1600',
       download: 'https://drive.google.com/uc?export=download&id=1I-ZftraYW6cIUy4hc6Pym1Q1zRrLeXlW',
-      fallback: 'Images/Groom.jpg'
+      fallback: 'Images/Groom.jpeg'
     },
     {
       id: '1ws2vrQeg3SV9z1BieaVEimCUPQpFBdF_',
-      name: 'Linto & Femi — Sacred Moments',
+      name: 'Amal & Irene — Sacred Moments',
       thumb: 'https://lh3.googleusercontent.com/d/1ws2vrQeg3SV9z1BieaVEimCUPQpFBdF_=w800',
       full: 'https://lh3.googleusercontent.com/d/1ws2vrQeg3SV9z1BieaVEimCUPQpFBdF_=w1600',
       download: 'https://drive.google.com/uc?export=download&id=1ws2vrQeg3SV9z1BieaVEimCUPQpFBdF_',
-      fallback: 'Images/Moments/Image 1.jpeg'
+      fallback: 'Images/Moments/1.jpeg'
     },
     {
       id: '12S15NQN1QMcqf7qxnmPOqw5prFcZD5vy',
-      name: 'Linto & Femi — Smiles & Warmth',
+      name: 'Amal & Irene — Smiles & Warmth',
       thumb: 'https://lh3.googleusercontent.com/d/12S15NQN1QMcqf7qxnmPOqw5prFcZD5vy=w800',
       full: 'https://lh3.googleusercontent.com/d/12S15NQN1QMcqf7qxnmPOqw5prFcZD5vy=w1600',
       download: 'https://drive.google.com/uc?export=download&id=12S15NQN1QMcqf7qxnmPOqw5prFcZD5vy',
-      fallback: 'Images/Moments/Image 2.jpeg'
+      fallback: 'Images/Moments/2.jpeg'
     },
     {
       id: '1KgDn9CwmOqfldfoFaj1rRHrTyKh8ueyR',
-      name: 'Linto & Femi — Romantic Journey',
+      name: 'Amal & Irene — Romantic Journey',
       thumb: 'https://lh3.googleusercontent.com/d/1KgDn9CwmOqfldfoFaj1rRHrTyKh8ueyR=w800',
       full: 'https://lh3.googleusercontent.com/d/1KgDn9CwmOqfldfoFaj1rRHrTyKh8ueyR=w1600',
       download: 'https://drive.google.com/uc?export=download&id=1KgDn9CwmOqfldfoFaj1rRHrTyKh8ueyR',
-      fallback: 'Images/Moments/Image 3.jpeg'
+      fallback: 'Images/Moments/3.jpeg'
     },
     {
       id: '1tWb6bhiW7um9HYQg4M1TTNHFKH1rpb9J',
-      name: 'Linto & Femi — Cherished Joy',
+      name: 'Amal & Irene — Cherished Joy',
       thumb: 'https://lh3.googleusercontent.com/d/1tWb6bhiW7um9HYQg4M1TTNHFKH1rpb9J=w800',
       full: 'https://lh3.googleusercontent.com/d/1tWb6bhiW7um9HYQg4M1TTNHFKH1rpb9J=w1600',
       download: 'https://drive.google.com/uc?export=download&id=1tWb6bhiW7um9HYQg4M1TTNHFKH1rpb9J',
-      fallback: 'Images/Moments/Image 5.jpeg'
+      fallback: 'Images/Moments/5.jpeg'
     }
   ];
 
@@ -227,7 +227,7 @@
    * Update Document Title and Header details according to active album
    */
   function updateHeaderDetails(album) {
-    document.title = `${album.name} | Celebration Photo Album — Linto & Femi`;
+    document.title = `${album.name} | Celebration Photo Album — Amal & Irene`;
 
     if (headerEyebrow)   headerEyebrow.textContent = album.eyebrow;
     if (headerTitle)     headerTitle.textContent = album.name;
@@ -354,7 +354,7 @@
                 folderName: item.folderName || album.name,
                 thumb: item.thumbnailUrl || `https://lh3.googleusercontent.com/d/${item.id}=w800`,
                 full: item.fullUrl || item.downloadUrl || `https://lh3.googleusercontent.com/d/${item.id}=w1600`,
-                fallback: 'Images/Hero.jpg',
+                fallback: 'Images/Hero.jpeg',
                 scriptBadge: badge
               };
             });
@@ -419,7 +419,7 @@
       card.setAttribute('role', 'button');
       card.setAttribute('aria-label', `View photograph: ${imgData.name}`);
 
-      const sanitizeName = (imgData.name || 'Linto_and_Femi_Photo').replace(/[^a-z0-9_-]/gi, '_');
+      const sanitizeName = (imgData.name || 'Amal_and_Irene_Photo').replace(/[^a-z0-9_-]/gi, '_');
 
       const escapeHTML = str => (str || '').replace(/[&<>'"]/g, tag => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
@@ -490,7 +490,7 @@
       const a = document.createElement('a');
       a.style.display = 'none';
       a.href = blobUrl;
-      a.download = fileName || 'Linto_and_Femi_Wedding_Photo.jpg';
+      a.download = fileName || 'Amal_and_Irene_Wedding_Photo.jpg';
       document.body.appendChild(a);
       a.click();
       setTimeout(() => {
@@ -505,7 +505,7 @@
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
       a.href = directUrl;
-      a.download = fileName || 'Linto_and_Femi_Wedding_Photo.jpg';
+      a.download = fileName || 'Amal_and_Irene_Wedding_Photo.jpg';
       document.body.appendChild(a);
       a.click();
       setTimeout(() => document.body.removeChild(a), 500);
@@ -540,7 +540,7 @@
     const item = galleryImages[currentIndex];
     if (!item) return;
 
-    const sanitizeName = (item.name || 'Linto_and_Femi_Photo').replace(/[^a-z0-9_-]/gi, '_');
+    const sanitizeName = (item.name || 'Amal_and_Irene_Photo').replace(/[^a-z0-9_-]/gi, '_');
 
     lbImg.style.opacity = '0';
     lbCounter.textContent = `${currentIndex + 1} / ${galleryImages.length}`;
@@ -553,7 +553,7 @@
       };
     }
 
-    const fallbackSrc = item.fallback || 'Images/Hero.jpg';
+    const fallbackSrc = item.fallback || 'Images/Hero.jpeg';
     const tempImg = new Image();
     tempImg.referrerPolicy = 'no-referrer';
     tempImg.onload = () => {
@@ -625,8 +625,8 @@
     shareBtn.addEventListener('click', async () => {
       const album = ALBUMS[currentAlbumKey] || ALBUMS.all;
       const shareData = {
-        title: `Linto & Femi — ${album.name} Celebration Album`,
-        text: `Explore celebration photographs from ${album.name} for Linto & Femi.`,
+        title: `Amal & Irene — ${album.name} Celebration Album`,
+        text: `Explore celebration photographs from ${album.name} for Amal & Irene.`,
         url: window.location.href
       };
 

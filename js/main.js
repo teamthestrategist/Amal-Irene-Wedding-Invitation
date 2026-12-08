@@ -1,5 +1,5 @@
 /* ============================================================
-   LINTO & FEMI — WEDDING INVITATION
+   AMAL & IRENE — WEDDING INVITATION
    main.js — All interactivity
    ============================================================ */
 
@@ -7,27 +7,27 @@
 
 /* ── Configuration ─────────────────────────────────────────── */
 const weddingConfig = {
-  groom:              "Linto George",
-  bride:              "Femi Roy",
-  weddingDate:        "2026-11-07",           // ISO date
-  weddingDateDisplay: "Saturday, 7 November 2026",
-  weddingVenue:       "St. Mary's Church, Chittissery P O, Thrissur",
-  receptionVenue:     "Jubilee Memorial Parish Hall, Chittissery, Thrissur",
-  phone1:             "8593850720",
-  phone2:             "9895558575",
-  musicFile:          "Music/Sunlight_on_the_Aisle.mp3",
-  musicVolume:        0.5,                    // 0.0 – 1.0
+  groom: "Amal Boobily",
+  bride: "Irene Mathew",
+  weddingDate: "2026-12-31",           // ISO date
+  weddingDateDisplay: "Thursday, 31 December 2026",
+  weddingVenue: "St. Mary's Forane Church, Muttom, Cherthala",
+  receptionVenue: "Akhilanjali Convention Centre, Cherthala",
+  phone1: "",
+  phone2: "",
+  musicFile: "Music/Sunlight_on_the_Aisle.mp3",
+  musicVolume: 0.5,                    // 0.0 – 1.0
   // Times for calendar events (IST)
-  ceremonyTime:       "11:00",
-  ceremonyEndTime:    "12:30",
-  receptionTime:      "12:30",
-  receptionEndTime:   "15:30",
+  ceremonyTime: "15:30",
+  ceremonyEndTime: "17:00",
+  receptionTime: "18:00",
+  receptionEndTime: "21:00",
   // Photos in Images/Moments/ folder
   moments: [
-    { src: "Images/Moments/Image 1.jpeg", alt: "Linto & Femi — Beautiful Moments" },
-    { src: "Images/Moments/Image 2.jpeg", alt: "Linto & Femi — Cherished Memories" },
-    { src: "Images/Moments/Image 3.jpeg", alt: "Linto & Femi — Joyful Smiles" },
-    { src: "Images/Moments/Image 5.jpeg", alt: "Linto & Femi — Together Forever" }
+    { src: "Images/Moments/1.jpeg", alt: "Amal & Irene — Beautiful Moments" },
+    { src: "Images/Moments/2.jpeg", alt: "Amal & Irene — Cherished Memories" },
+    { src: "Images/Moments/3.jpeg", alt: "Amal & Irene — Joyful Smiles" },
+    { src: "Images/Moments/5.jpeg", alt: "Amal & Irene — Together Forever" }
   ]
 };
 
@@ -37,7 +37,7 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
 /* ── 1. FLOATING NAV — show after scrolling past hero ───────── */
 function initFloatingNav() {
-  const nav  = $('#floating-nav');
+  const nav = $('#floating-nav');
   const hero = $('#hero');
   if (!nav || !hero) return;
 
@@ -61,21 +61,21 @@ function initFloatingNav() {
 
 /* ── 2. COUNTDOWN ───────────────────────────────────────────── */
 function initCountdown() {
-  const wedding  = new Date(`${weddingConfig.weddingDate}T11:00:00+05:30`);
+  const wedding = new Date(`${weddingConfig.weddingDate}T11:00:00+05:30`);
   const slots = {
-    days:    $('#cd-days-slot'),
-    hours:   $('#cd-hours-slot'),
+    days: $('#cd-days-slot'),
+    hours: $('#cd-hours-slot'),
     minutes: $('#cd-mins-slot'),
     seconds: $('#cd-secs-slot'),
   };
-  const numEls   = {
-    days:    $('#cd-days'),
-    hours:   $('#cd-hours'),
+  const numEls = {
+    days: $('#cd-days'),
+    hours: $('#cd-hours'),
     minutes: $('#cd-mins'),
     seconds: $('#cd-secs'),
   };
   const container = $('#countdown-grid');
-  const complete  = $('#countdown-complete');
+  const complete = $('#countdown-complete');
 
   if (!numEls.days && !slots.days) return;
 
@@ -135,17 +135,17 @@ function initCountdown() {
   }
 
   function tick() {
-    const now  = new Date();
+    const now = new Date();
     const diff = wedding - now;
 
     if (diff <= 0) {
-      if (container)  container.style.display = 'none';
-      if (complete)   complete.style.display  = 'block';
+      if (container) container.style.display = 'none';
+      if (complete) complete.style.display = 'block';
       return;
     }
 
-    const days    = Math.floor(diff / 86400000);
-    const hours   = Math.floor((diff % 86400000) / 3600000);
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
     const minutes = Math.floor((diff % 3600000) / 60000);
     const seconds = Math.floor((diff % 60000) / 1000);
 
@@ -160,18 +160,18 @@ function initCountdown() {
 }
 
 /* ── 3. MUSIC PLAYER ────────────────────────────────────────── */
-let audio         = null;
-let musicButtons  = [];
+let audio = null;
+let musicButtons = [];
 
 function initMusic() {
-  const globalBtn   = $('#music-btn');
-  const mobileBtn   = $('#mobile-music-btn');
-  const desktopBtn  = $('#desktop-music-btn');
+  const globalBtn = $('#music-btn');
+  const mobileBtn = $('#mobile-music-btn');
+  const desktopBtn = $('#desktop-music-btn');
 
   musicButtons = [globalBtn, mobileBtn, desktopBtn].filter(Boolean);
 
   audio = new Audio(weddingConfig.musicFile);
-  audio.loop   = true;
+  audio.loop = true;
   audio.volume = weddingConfig.musicVolume;
 
   musicButtons.forEach(btn => {
@@ -203,7 +203,7 @@ function toggleMusic() {
   if (audio.paused) {
     audio.play().then(() => {
       updateMusicUI(true);
-    }).catch(() => {});
+    }).catch(() => { });
   } else {
     audio.pause();
     updateMusicUI(false);
@@ -221,9 +221,9 @@ function startMusicAfterInteraction() {
 
 /* ── 4. OPEN INVITATION & SCROLL ───────────────────────────── */
 function initOpenInvitation() {
-  const btn       = $('#btn-open-invitation');
+  const btn = $('#btn-open-invitation');
   const scrollBtn = $('#hero-scroll-btn');
-  const content   = $('#invitation-content');
+  const content = $('#invitation-content');
   if (!content) return;
 
   function revealAndScroll(e) {
@@ -260,12 +260,12 @@ function initOpenInvitation() {
 
 /* ── 4B. HERO CONTROLS & MOBILE DRAWER ─────────────────────── */
 function initHeroControls() {
-  const menuBtn     = $('#hero-menu-btn');
-  const drawer      = $('#hero-mobile-drawer');
-  const closeBtn    = $('#hero-drawer-close');
-  const backdrop    = $('#hero-drawer-backdrop');
+  const menuBtn = $('#hero-menu-btn');
+  const drawer = $('#hero-mobile-drawer');
+  const closeBtn = $('#hero-drawer-close');
+  const backdrop = $('#hero-drawer-backdrop');
   const drawerLinks = $$('[data-drawer-link]');
-  const desktopLinks= $$('.hero__desktop-nav a[data-scroll]');
+  const desktopLinks = $$('.hero__desktop-nav a[data-scroll]');
 
   function openDrawer() {
     if (!drawer) return;
@@ -283,7 +283,7 @@ function initHeroControls() {
     document.body.style.overflow = '';
   }
 
-  if (menuBtn)  menuBtn.addEventListener('click', openDrawer);
+  if (menuBtn) menuBtn.addEventListener('click', openDrawer);
   if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
   if (backdrop) backdrop.addEventListener('click', closeDrawer);
 
@@ -337,18 +337,18 @@ function initScrollReveal() {
 
 /* ── 6. DYNAMIC GALLERY & LIGHTBOX ──────────────────────────── */
 function initGallery() {
-  const grid     = $('#gallery__grid');
+  const grid = $('#gallery__grid');
   const lightbox = $('#lightbox');
   if (!grid || !lightbox) return;
 
   // Active moments list from config
   let momentsList = (weddingConfig.moments || []).slice();
 
-  const lb_img    = $('#lb-img');
-  const lb_prev   = $('#lb-prev');
-  const lb_next   = $('#lb-next');
-  const lb_close  = $('#lb-close');
-  const lb_count  = $('#lb-count');
+  const lb_img = $('#lb-img');
+  const lb_prev = $('#lb-prev');
+  const lb_next = $('#lb-next');
+  const lb_close = $('#lb-close');
+  const lb_count = $('#lb-count');
 
   let current = 0;
 
@@ -373,7 +373,7 @@ function initGallery() {
   function showImage(index) {
     if (!momentsList[index]) return;
     lb_img.src = encodeURI(momentsList[index].src);
-    lb_img.alt = momentsList[index].alt || 'Linto & Femi';
+    lb_img.alt = momentsList[index].alt || 'Amal & Irene';
     if (lb_count) lb_count.textContent = `${index + 1} / ${momentsList.length}`;
   }
 
@@ -407,7 +407,7 @@ function initGallery() {
 
       const img = document.createElement('img');
       img.src = encodeURI(item.src);
-      img.alt = item.alt || `Linto & Femi — Moment ${i + 1}`;
+      img.alt = item.alt || `Amal & Irene — Moment ${i + 1}`;
       img.loading = 'lazy';
       img.decoding = 'async';
 
@@ -447,7 +447,7 @@ function initGallery() {
   // Dynamic automatic discovery of any additional photos in Images/Moments/:
   const candidateNames = [];
   for (let n = 1; n <= 30; n++) {
-    candidateNames.push(`Image ${n}.jpeg`, `Image ${n}.jpg`, `Image ${n}.png`);
+    candidateNames.push(`${n}.jpeg`, `${n}.jpg`, `${n}.png`, `Image ${n}.jpeg`, `Image ${n}.jpg`, `Image ${n}.png`);
   }
 
   candidateNames.forEach(name => {
@@ -459,7 +459,7 @@ function initGallery() {
       if (!momentsList.some(m => m.src === testSrc)) {
         momentsList.push({
           src: testSrc,
-          alt: `Linto & Femi — Moment ${momentsList.length + 1}`
+          alt: `Amal & Irene — Moment ${momentsList.length + 1}`
         });
         renderGallery();
       }
@@ -467,32 +467,32 @@ function initGallery() {
     probe.src = encodeURI(testSrc);
   });
 
-  // Dynamic discovery from Journey Before Google Drive folder if available
+  // Dynamic discovery from Journey Before Google Drive subfolder if available
   const scriptUrl = window.GOOGLE_SHEETS_SCRIPT_URL || '';
   if (scriptUrl) {
-    fetch(`${scriptUrl}?action=album&folderId=13ziMMYWdSc2l0HWxbnFHi8BLvnLsi6cg&album=journey_before`)
+    fetch(`${scriptUrl}?action=album&album=journey_before`)
       .then(res => res.json())
       .then(data => {
-        if (data && data.status === 'success' && data.folderId === '13ziMMYWdSc2l0HWxbnFHi8BLvnLsi6cg' && Array.isArray(data.images) && data.images.length > 0) {
+        if (data && data.status === 'success' && Array.isArray(data.images) && data.images.length > 0) {
           data.images.forEach(img => {
             const driveThumb = img.thumbnailUrl || `https://lh3.googleusercontent.com/d/${img.id}=w800`;
             if (!momentsList.some(m => m.src === driveThumb || m.id === img.id)) {
               momentsList.push({
                 id: img.id,
                 src: driveThumb,
-                alt: img.name || 'Linto & Femi — Journey Before'
+                alt: img.name || 'Amal & Irene — Journey Before'
               });
             }
           });
           renderGallery();
         }
       })
-      .catch(() => {});
+      .catch(() => { });
   }
 
   // Lightbox controls
-  lb_prev  && lb_prev.addEventListener('click', prev);
-  lb_next  && lb_next.addEventListener('click', next);
+  lb_prev && lb_prev.addEventListener('click', prev);
+  lb_next && lb_next.addEventListener('click', next);
   lb_close && lb_close.addEventListener('click', closeLightbox);
 
   lightbox.addEventListener('click', e => {
@@ -501,9 +501,9 @@ function initGallery() {
 
   document.addEventListener('keydown', e => {
     if (!lightbox.classList.contains('open')) return;
-    if (e.key === 'Escape')      closeLightbox();
-    if (e.key === 'ArrowRight')  next();
-    if (e.key === 'ArrowLeft')   prev();
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowRight') next();
+    if (e.key === 'ArrowLeft') prev();
   });
 
   // Touch/swipe
@@ -556,7 +556,7 @@ function buildGoogleCalendarUrl(title, dateStr, startTime, endTime, location, de
 }
 
 function initCalendarButtons() {
-  const btnCeremony  = $('#btn-cal-ceremony');
+  const btnCeremony = $('#btn-cal-ceremony');
   const btnReception = $('#btn-cal-reception');
 
   const ceremonyUrl = buildGoogleCalendarUrl(
@@ -565,7 +565,7 @@ function initCalendarButtons() {
     weddingConfig.ceremonyTime,
     weddingConfig.ceremonyEndTime,
     weddingConfig.weddingVenue,
-    `Wedding Ceremony of ${weddingConfig.groom} & ${weddingConfig.bride}.\n\nDate: ${weddingConfig.weddingDateDisplay}\nTime: 11:00 AM IST\nVenue: ${weddingConfig.weddingVenue}\nLocation map: https://maps.google.com/?q=St+Mary's+Church+Chittissery+Thrissur\n\nReception to follow at Jubilee Memorial Parish Hall, Chittissery.`
+    `Wedding Ceremony of ${weddingConfig.groom} & ${weddingConfig.bride}.\n\nDate: ${weddingConfig.weddingDateDisplay}\nTime: 3:30 PM IST\nVenue: ${weddingConfig.weddingVenue}\nLocation map: https://www.google.com/maps/search/?api=1&query=St+Marys+Forane+Church+Muttom+Cherthala\n\nReception to follow at Akhilanjali Convention Centre, Cherthala.`
   );
 
   const receptionUrl = buildGoogleCalendarUrl(
@@ -574,7 +574,7 @@ function initCalendarButtons() {
     weddingConfig.receptionTime,
     weddingConfig.receptionEndTime,
     weddingConfig.receptionVenue,
-    `Wedding Reception (Lunch & Celebration) of ${weddingConfig.groom} & ${weddingConfig.bride}.\n\nDate: ${weddingConfig.weddingDateDisplay}\nTime: 12:30 PM IST onwards\nVenue: ${weddingConfig.receptionVenue}\nLocation map: https://maps.google.com/?q=Jubilee+Memorial+Parish+Hall+Chittissery+Thrissur`
+    `Wedding Reception (Dinner & Celebration) of ${weddingConfig.groom} & ${weddingConfig.bride}.\n\nDate: ${weddingConfig.weddingDateDisplay}\nTime: 6:00 PM IST onwards\nVenue: ${weddingConfig.receptionVenue}\nLocation map: https://www.google.com/maps/search/?api=1&query=Akhilanjali+Convention+Centre+Cherthala`
   );
 
   if (btnCeremony) {
@@ -601,11 +601,11 @@ function initParticles() {
     const p = document.createElement('div');
     p.className = 'particle';
 
-    const size     = Math.random() * 3 + 1.5;
-    const left     = Math.random() * 100;
-    const delay    = Math.random() * 8;
+    const size = Math.random() * 3 + 1.5;
+    const left = Math.random() * 100;
+    const delay = Math.random() * 8;
     const duration = Math.random() * 8 + 6;
-    const bottom   = Math.random() * 60;
+    const bottom = Math.random() * 60;
 
     p.style.cssText = `
       width: ${size}px;
@@ -646,14 +646,14 @@ function initLazyImages() {
 
 /* ── 10. CELEBRATION MODALS (Physical Cards & Greetings) ─────── */
 function initModals() {
-  const invModal   = $('#invitation-modal');
+  const invModal = $('#invitation-modal');
   const openInvBtn = $('#btn-open-card-modal');
-  const closeInvBtn= $('#close-card-modal');
+  const closeInvBtn = $('#close-card-modal');
 
   const starModal = $('#light-star-modal') || $('#greetings-modal');
   const openStarBtn = $('#btn-open-sky-form');
   const openGreetBtn = $('#btn-open-greetings-modal');
-  const closeStarBtn= $('#close-star-modal') || $('#close-greetings-modal');
+  const closeStarBtn = $('#close-star-modal') || $('#close-greetings-modal');
 
   function openModal(modal) {
     if (!modal) return;
@@ -1080,7 +1080,7 @@ function loadSkyBlessingsData() {
       renderSkyStars(allBlessings);
       updateSkyCounter();
     }
-  } catch (_) {}
+  } catch (_) { }
 
   const scriptUrl = window.GOOGLE_SHEETS_SCRIPT_URL || '';
   const csvEndpoint = 'https://docs.google.com/spreadsheets/d/19TFYKdVRnqmQjT_R7n5rOukO1MdpIDj3mjsM3Plu0O0/export?format=csv&gid=0';
@@ -1187,7 +1187,7 @@ function combineAndRenderSkyBlessings(remote) {
     if (Array.isArray(local)) {
       local.forEach(addWish);
     }
-  } catch (_) {}
+  } catch (_) { }
 
   // Remote Google Sheet records in descending order
   (remote || []).slice().reverse().forEach(addWish);
@@ -1280,14 +1280,14 @@ function createSkyStarElement(wish, index, total) {
   starBtn.style.left = `${pos.x}%`;
   starBtn.style.top = `${pos.y}%`;
   starBtn.setAttribute('type', 'button');
-  
+
   const displayName = wish.showName !== false && wish.showName !== 'No' ? wish.name : 'Well-Wisher';
   starBtn.setAttribute('aria-label', `Star blessing from ${displayName}${isLatest ? ' (Latest Wish)' : ''}`);
   starBtn.setAttribute('title', `Blessing from ${displayName} — Click to read`);
 
   // Refined, delicate star sizes: realistic yet clickable
   const starSize = isLatest ? 10.5 : (7.5 + (index % 3) * 0.9);
-  
+
   // Staggered organic breathing durations & phase offsets so no stars pulse in lockstep
   const breatheDur = (3.6 + ((index * 7) % 20) * 0.12).toFixed(2); // 3.6s to 5.9s
   const animDelay = ((index * 0.618) % 4.2).toFixed(2); // Golden ratio staggered offset
@@ -1423,7 +1423,7 @@ function setupSkyDownload() {
       }
 
       if (document.fonts && document.fonts.ready) {
-        try { await document.fonts.ready; } catch(e) {}
+        try { await document.fonts.ready; } catch (e) { }
       }
 
       // 1. Create Ultra-HD Canvas (1920x1072 matching section / photo aspect ratio 1.79)
@@ -1702,7 +1702,7 @@ function setupSkyDownload() {
       const imageURI = canvas.toDataURL('image/png');
       const downloadLink = document.createElement('a');
       downloadLink.style.display = 'none';
-      downloadLink.setAttribute('download', 'Sky_of_Blessings_Linto_and_Femi_Frame.png');
+      downloadLink.setAttribute('download', 'Sky_of_Blessings_Amal_and_Irene_Frame.png');
       downloadLink.href = imageURI;
       document.body.appendChild(downloadLink);
       downloadLink.click();
@@ -1904,7 +1904,7 @@ function setupSkyForm() {
         const localSaved = JSON.parse(localStorage.getItem('wedding_blessings_sky') || '[]');
         localSaved.unshift(newWish);
         localStorage.setItem('wedding_blessings_sky', JSON.stringify(localSaved));
-      } catch (_) {}
+      } catch (_) { }
 
       // 4. Calculate target deterministic position for the new star
       const seedKey = `${newWish.id}_${newWish.name}_${newWish.message}`;
@@ -2038,7 +2038,7 @@ function syncWishToGoogleSheet(wish) {
       console.log('✅ Blessing successfully synced to Google Sheet!');
     }).catch(err => {
       const queryParams = new URLSearchParams(payload).toString();
-      fetch(`${scriptUrl}?${queryParams}`, { mode: 'no-cors' }).catch(() => {});
+      fetch(`${scriptUrl}?${queryParams}`, { mode: 'no-cors' }).catch(() => { });
     });
   } catch (err) {
     console.error('Error syncing to Google Sheet:', err);
@@ -2055,38 +2055,38 @@ function escapeHTML(str) {
 
 /* ── 12. CELEBRATION PHOTO ALBUMS CONTROLLER ────────────────── */
 function initPhotoAlbumsCarousel() {
-  const section   = $('#photo-albums');
-  const viewport  = $('#photo-albums-viewport');
-  const track     = $('#photo-albums-track');
-  const prevBtn   = $('#album-nav-prev');
-  const nextBtn   = $('#album-nav-next');
+  const section = $('#photo-albums');
+  const viewport = $('#photo-albums-viewport');
+  const track = $('#photo-albums-track');
+  const prevBtn = $('#album-nav-prev');
+  const nextBtn = $('#album-nav-next');
   if (!section || !viewport || !track) return;
 
   // Curated fallback photo collections for each of the 4 Google Drive folders
   const folderPhotos = {
     'save_the_date': [
-      'Images/Moments/Image 3.jpeg',
-      'Images/Moments/Image 1.jpeg',
-      'Images/Moments/Image 4.jpeg',
-      'Images/Moments/Image 2.jpeg'
+      'Images/Moments/3.jpeg',
+      'Images/Moments/1.jpeg',
+      'Images/Moments/6.jpeg',
+      'Images/Moments/2.jpeg'
     ],
     'betrothal': [
-      'Images/Hero.jpg',
-      'Images/Moments/Image 2.jpeg',
-      'Images/Moments/Image 5.jpeg',
-      'Images/Moments/Image 1.jpeg'
+      'Images/Hero.jpeg',
+      'Images/Moments/2.jpeg',
+      'Images/Moments/5.jpeg',
+      'Images/Moments/1.jpeg'
     ],
     'engagement': [
-      'Images/Moments/Image 5.jpeg',
-      'Images/Moments/Image 3.jpeg',
-      'Images/Moments/Image 2.jpeg',
-      'Images/Hero.jpg'
+      'Images/Moments/5.jpeg',
+      'Images/Moments/3.jpeg',
+      'Images/Moments/2.jpeg',
+      'Images/Hero.jpeg'
     ],
     'wedding': [
       'Images/Church.jpg',
-      'Images/Hero.jpg',
-      'Images/Moments/Image 1.jpeg',
-      'Images/Moments/Image 5.jpeg'
+      'Images/Hero.jpeg',
+      'Images/Moments/1.jpeg',
+      'Images/Moments/5.jpeg'
     ]
   };
 
@@ -2297,6 +2297,13 @@ function initPhotoAlbumsCarousel() {
       .then(res => res.json())
       .then(data => {
         if (data && data.status === 'success' && data.albums) {
+          const totalPhotos = Number(data.totalCelebrations || 0);
+          if (totalPhotos <= 0) {
+            section.style.display = 'none';
+            return;
+          }
+
+          section.style.display = '';
           const keys = ['save_the_date', 'betrothal', 'engagement', 'wedding'];
           keys.forEach(key => {
             const albumInfo = data.albums[key];
@@ -2339,9 +2346,10 @@ function initPhotoAlbumsCarousel() {
               });
             }
           });
+          moveTo(0, false);
         }
       })
-      .catch(() => {});
+      .catch(() => { });
   }
 
   // Initial position
@@ -2354,7 +2362,7 @@ function launchConfetti() {
   if (!canvas) return;
 
   const ctx = canvas.getContext('2d');
-  canvas.width  = window.innerWidth;
+  canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
 
   // Rich wedding palette: Velvet Red, Deep Rose, Blush Pink, Champagne Rose, Warm Gold & Ivory

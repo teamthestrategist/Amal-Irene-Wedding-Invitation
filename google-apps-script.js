@@ -1,37 +1,29 @@
 /**
  * ============================================================================
- * GOOGLE APPS SCRIPT FOR LINTO & FEMI WEDDING INVITATION
+ * GOOGLE APPS SCRIPT FOR AMAL & IRENE WEDDING INVITATION (PHOTOS ONLY)
  * ============================================================================
- * 
- * Features:
- * 1. Google Sheets Wishes Sync:
- *    - doPost(e): Appends incoming blessings/wishes directly to Google Sheet.
- *    - doGet(e?action=wishes): Returns all approved/active blessings as JSON with CORS.
- * 
- * 2. Google Drive Album Sync (With Automatic Subfolder Discovery):
- *    - Automatically discovers subfolders inside the Main Celebration Folder
- *      (e.g., "Engagement", "Betrothal", "Save the Date", "Holy Matrimony", etc.).
- *    - doGet(e?action=album&album=engagement): Returns photos from that specific subfolder.
- *    - doGet(e?action=album&album=all): Returns all photos from root + all subfolders.
- *    - doGet(e?action=albums): Returns summary of all subfolders with photo counts & cover previews.
- * 
+ *
+ * Google Drive Album Sync (With Automatic Subfolder Discovery):
+ *   - Automatically discovers subfolders inside the Main Folder
+ *     (e.g., "Save the Date", "Betrothal", "Engagement", "Wedding").
+ *   - doGet(e?action=album&album=engagement): Returns photos from that specific subfolder.
+ *   - doGet(e?action=album&album=all): Returns all photos from root + all subfolders.
+ *   - doGet(e?action=albums): Returns summary of all subfolders with photo counts & cover previews.
+ *
  * ----------------------------------------------------------------------------
- * HOW TO UPDATE / DEPLOY IN 2 MINUTES:
- * 1. Open your Google Sheet -> Click "Extensions" -> "Apps Script" (or go to script.google.com).
- * 2. Replace ALL code in the editor with this updated file.
- * 3. Click "Deploy" (top right) -> "Manage deployments".
- * 4. Click the pencil (Edit) icon next to your active deployment.
- * 5. Under "Version", select "New version".
- * 6. Click "Deploy".
+ * HOW TO DEPLOY:
+ * 1. Go to https://script.google.com -> Click "New project".
+ * 2. Replace ALL code in the editor with this file.
+ * 3. Click "Deploy" -> "New deployment" -> Type: "Web app".
+ * 4. Execute as: "Me" | Who has access: "Anyone" -> Click "Deploy".
+ * 5. Copy the Web app URL and paste it into `window.GOOGLE_SHEETS_SCRIPT_URL` in index.html.
  * ============================================================================
  */
 
 // Configuration
-const SPREADSHEET_ID = '19TFYKdVRnqmQjT_R7n5rOukO1MdpIDj3mjsM3Plu0O0'; // Linto & Femi Google Sheet
-const DRIVE_FOLDER_ID = '1jchGI4-6ybS0-vmh8HYU9cSWWV3BpJvU'; // Celebration Album Parent Google Drive Folder
-const SHEET_NAME = 'Sheet1'; // Default Sheet Tab Name
+const DRIVE_FOLDER_ID = '1VM2N14QxUgVnGkKR9VTq2haNxPM1fHy0'; // Amal & Irene - Images Google Drive Folder
 
-// Album Key Aliases for smart subfolder matching (matching the 4 Google Drive folders)
+// Album Key Aliases for smart subfolder matching (matching subfolders inside Amal & Irene - Images)
 const ALBUM_ALIASES = {
   'save_the_date':  ['savethedate', 'announcement', 'countdown'],
   'betrothal':      ['betrothal', 'manasamatham', 'sacredpromise', 'promise', 'gathering'],
@@ -39,123 +31,27 @@ const ALBUM_ALIASES = {
   'wedding':        ['wedding', 'holymatrimony', 'matrimony', 'marriage', 'church', 'reception']
 };
 
-// Direct folder IDs for the 4 separated celebration folders in Google Drive
-const ALBUM_FOLDER_IDS = {
-  'save_the_date': '1mKY8tjwwi21QWsKi_I5Oef0RyVxJiFpq',
-  'betrothal':     '1OHIJhWuivdXyHieO6rAPzlOeQDA1vC3d',
-  'engagement':    '19kTGahQbbYUhgXjpgMC8Aqi24Qp508or',
-  'wedding':       '1yoMxW2mhMZ3DRVMPbzwR1wG_FloOF_ml'
-};
+// Optional direct subfolder IDs (leave empty to auto-discover subfolders inside DRIVE_FOLDER_ID by name)
+const ALBUM_FOLDER_IDS = {};
 
 /**
- * Handle GET Requests (Fetch Wishes or Album Images)
+ * Handle GET Requests (Fetch Album Images or Albums Summary)
  */
 function doGet(e) {
   try {
-    const action = (e && e.parameter && e.parameter.action) || 'wishes';
+    const action = (e && e.parameter && e.parameter.action) || 'albums';
 
     if (action === 'album') {
       const albumKey = (e && e.parameter && e.parameter.album) || '';
       const folderId = (e && e.parameter && e.parameter.folderId) || '';
       const subfolder = (e && e.parameter && e.parameter.subfolder) || '';
       return getAlbumImages(folderId, albumKey || subfolder);
-    } else if (action === 'albums' || action === 'subfolders') {
+    } else {
       return getAllAlbumsSummary();
-    } else {
-      return getWishes();
     }
   } catch (err) {
     return createJsonResponse({ status: 'error', message: err.toString() });
   }
-}
-
-/**
- * Handle POST Requests (Submit New Wish to Google Sheet)
- */
-function doPost(e) {
-  try {
-    let data;
-    if (e.postData && e.postData.contents) {
-      try {
-        data = JSON.parse(e.postData.contents);
-      } catch (_) {
-        data = e.parameter;
-      }
-    } else {
-      data = e.parameter || {};
-    }
-
-    const name = (data.name || 'Well-Wisher').trim();
-    const message = (data.message || '').trim();
-    const category = (data.category || 'Blessing').trim();
-    const showName = data.showName !== false && data.showName !== 'No' ? 'Yes' : 'No';
-    const timestamp = data.timestamp || new Date().toLocaleString();
-
-    if (!message) {
-      return createJsonResponse({ status: 'error', message: 'Message is required' });
-    }
-
-    const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
-    let sheet = ss.getSheetByName(SHEET_NAME) || ss.getSheets()[0];
-
-    // Check if headers exist
-    if (sheet.getLastRow() === 0) {
-      sheet.appendRow(['Your Name', 'Your Blessings & Message', 'Category', 'Show Name', 'Timestamp']);
-      sheet.getRange(1, 1, 1, 5).setFontWeight('bold').setBackground('#173F2B').setFontColor('#FFFFFF');
-    }
-
-    // Append wish row
-    sheet.appendRow([name, message, category, showName, timestamp]);
-
-    return createJsonResponse({
-      status: 'success',
-      message: 'Blessing recorded successfully!',
-      data: { name, message, category, showName, timestamp }
-    });
-
-  } catch (err) {
-    return createJsonResponse({ status: 'error', message: err.toString() });
-  }
-}
-
-/**
- * Fetch all wishes from Google Sheet
- */
-function getWishes() {
-  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
-  const sheet = ss.getSheetByName(SHEET_NAME) || ss.getSheets()[0];
-  const rows = sheet.getDataRange().getValues();
-
-  if (rows.length <= 1) {
-    return createJsonResponse({ status: 'success', wishes: [] });
-  }
-
-  const wishes = [];
-  // Skip header row
-  for (let i = 1; i < rows.length; i++) {
-    const row = rows[i];
-    const name = row[0] ? String(row[0]).trim() : 'Well-Wisher';
-    const message = row[1] ? String(row[1]).trim() : '';
-    const category = row[2] ? String(row[2]).trim() : 'Blessing';
-    const showName = row[3] !== 'No';
-    const timestamp = row[4] ? String(row[4]).trim() : '';
-
-    if (message) {
-      wishes.push({
-        id: 'wish-' + i,
-        name: showName ? name : 'A Well-Wisher',
-        message: message,
-        category: category,
-        showName: showName,
-        timestamp: timestamp
-      });
-    }
-  }
-
-  // Reverse so newest wishes appear first
-  wishes.reverse();
-
-  return createJsonResponse({ status: 'success', total: wishes.length, wishes: wishes });
 }
 
 /**
